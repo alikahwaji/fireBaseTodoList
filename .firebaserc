@@ -1,5 +1,10 @@
 {
   "projects": {
-    "default": "todolist-a56dd"
+    "default": "todolist-a56dd"  
   }
 }
+
+// This file defines which Firebase project is used by default
+// when running Firebase CLI commands in this directory.
+// The project ID "todolist-a56dd" corresponds to the Firebase
+// project configured in src/index.js firebaseConfig.

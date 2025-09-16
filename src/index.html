@@ -3,28 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Materialize CSS framework for UI components -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+  <!-- Material Icons font for edit/delete icons -->
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- Materialize JavaScript for modal and other components -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.0.1/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.0.1/firebase-auth.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.0.1/firebase-firestore.js"></script>
+  <!-- Firebase v8 SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.0.1/firebase-app.js"></script>     <!-- Core Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.0.1/firebase-auth.js"></script>  <!-- Authentication -->
+  <script src="https://www.gstatic.com/firebasejs/8.0.1/firebase-firestore.js"></script> <!-- Firestore Database -->
+  <!-- Custom styles -->
   <link rel="stylesheet" href="index.css">
-  <title>Document</title>
+  <title>Firebase Todo List</title>
 </head>
 <body>
+  <!-- Navigation bar with authentication controls -->
   <nav>
     <div class="nav-wrapper">
       <a href="#" class="brand-logo right">ToDo</a>
       <ul id="nav-mobile" class="left">
+        <!-- User info display (populated by JavaScript) -->
         <li><span id="user-info" class="white-text" style="margin-left: 16px;"></span></li>
+        <!-- Sign-in button (hidden when authenticated) -->
         <li><a href="#!" id="sign-in" class="btn-small green">Sign In</a></li>
+        <!-- Sign-out button (shown when authenticated) -->
         <li><a href="#!" id="sign-out" class="btn-small red" style="display:none;">Sign Out</a></li>
       </ul>
     </div>
   </nav>
 
   <div class="container">
+    <!-- Loading spinner (shown/hidden by JavaScript) -->
     <div id="loading" class="center" style="display:none; margin-top: 20px;">
       <div class="preloader-wrapper active">
         <div class="spinner-layer spinner-blue-only">
@@ -36,35 +46,43 @@
       <p>Loading...</p>
     </div>
 
+    <!-- Add new todo form (disabled until user signs in) -->
     <form name="todo-list" id="add-todo-form" onsubmit="return validateForm()" method="post" required>
-      <input type="text" name="title" id="title" placeholder="Add Task">
-      <button class="waves-effect waves-light btn" type="submit">Add</button>
+      <input type="text" name="title" id="title" placeholder="Add Task"> <!-- Task title input -->
+      <button class="waves-effect waves-light btn" type="submit">Add</button> <!-- Submit button -->
     </form>
 
+      <!-- Todo list container (populated dynamically by JavaScript) -->
       <ul class="collection" id="todo-list">
-
-        <!-- <li class="collection-item"><div>
-          <span>Buying Food</span>
-          <i class="material-icons secondary-content">delete</i>
-          <a href="#modal1" class="modal-trigger secondary-content">
-            <i class="material-icons">edit</i>
-          </a>
-        </div></li> -->
-
+        <!-- Todo items are added here by renderList() function -->
+        <!-- Example structure (created by JavaScript):
+        <li class="collection-item" data-id="firestore-doc-id">
+          <div>
+            <span>Task Title</span>
+            <i class="material-icons secondary-content">delete</i>
+            <a href="#modal1" class="modal-trigger secondary-content">
+              <i class="material-icons">edit</i>
+            </a>
+          </div>
+        </li>
+        -->
       </ul>
 
 
-  <!-- Modal Structure -->
+  <!-- Edit task modal (triggered by edit icons) -->
   <div id="modal1" class="modal">
     <div class="modal-content">
+      <!-- Input field (pre-filled with current task title by JavaScript) -->
       <input type="text" name="newtitle" id="newtitle" placeholder="Update Task">
     </div>
     <div class="modal-footer">
+      <!-- Update button (closes modal and saves changes) -->
       <a href="#!" id="update" class="modal-close waves-effect waves-green btn-flat">Update</a>
     </div>
   </div>
   </div>
 
+  <!-- Main application logic -->
   <script src="index.js"></script>
 </body>
 </html>

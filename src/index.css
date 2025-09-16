@@ -1,45 +1,53 @@
-
+/* Global styles */
 body {
-  background: #fafafa;
+  background: #fafafa;  /* Light gray background */
 }
 
+/* Navigation styling */
 nav .brand-logo {
-  margin-right: 16px;
+  margin-right: 16px;   /* Space between logo and edge */
 }
 
+/* Main content container */
 .container {
-  margin-top: 24px;
+  margin-top: 24px;     /* Space below navigation */
 }
 
+/* Add todo form layout */
 form#add-todo-form {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-bottom: 16px;
+  display: flex;        /* Horizontal layout */
+  gap: 12px;           /* Space between input and button */
+  align-items: center; /* Vertical alignment */
+  margin-bottom: 16px; /* Space below form */
 }
 
+/* Title input field */
 #title {
-  flex: 1;
+  flex: 1;             /* Take remaining space in flex container */
 }
 
+/* Todo list items */
 #todo-list .collection-item {
-  display: flex;
-  align-items: center;
+  display: flex;       /* Horizontal layout for content */
+  align-items: center; /* Vertical alignment */
 }
 
+/* Edit and delete icons */
 #todo-list .collection-item .material-icons.secondary-content {
-  cursor: pointer;
-  margin-left: 12px;
+  cursor: pointer;     /* Show clickable cursor */
+  margin-left: 12px;   /* Space between icons */
 }
 
+/* Loading spinner container */
 #loading {
-  margin-bottom: 16px;
+  margin-bottom: 16px; /* Space below loading indicator */
 }
 
+/* Responsive design for mobile devices */
 @media (max-width: 600px) {
   nav .btn-small {
-    height: 28px;
-    line-height: 28px;
+    height: 28px;        /* Smaller button height on mobile */
+    line-height: 28px;   /* Center text vertically */
   }
 }
 

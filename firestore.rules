@@ -1,26 +1,32 @@
+// Firestore Security Rules - enforce per-user access to todos
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Todos are stored in the collection 'todo'
+    
+    // Rules for the 'todo' collection
     match /todo/{docId} {
-      // Anyone must be authenticated
-      allow create: if request.auth != null
-        && request.resource.data.ownerId == request.auth.uid
-        && request.resource.data.title is string
-        && request.resource.data.title.size() > 0
-        && request.time == request.time; // no-op to prevent empty ruleset
+      
+      // CREATE: User must be authenticated and set themselves as owner
+      allow create: if request.auth != null                    // User must be signed in
+        && request.resource.data.ownerId == request.auth.uid   // ownerId must match current user
+        && request.resource.data.title is string               // title must be a string
+        && request.resource.data.title.size() > 0              // title cannot be empty
+        && request.time == request.time;                       // no-op to prevent empty ruleset
 
-      allow read: if request.auth != null
-        && resource.data.ownerId == request.auth.uid;
+      // READ: Users can only read their own todos
+      allow read: if request.auth != null                      // User must be signed in
+        && resource.data.ownerId == request.auth.uid;          // Document must belong to current user
 
-      allow update: if request.auth != null
-        && resource.data.ownerId == request.auth.uid
-        && request.resource.data.diff(resource.data).changedKeys().hasOnly(["title"]) 
-        && request.resource.data.title is string
-        && request.resource.data.title.size() > 0;
+      // UPDATE: Users can only update their own todos, and only the title field
+      allow update: if request.auth != null                    // User must be signed in
+        && resource.data.ownerId == request.auth.uid           // Document must belong to current user
+        && request.resource.data.diff(resource.data).changedKeys().hasOnly(["title"]) // Only title can be changed
+        && request.resource.data.title is string               // New title must be a string
+        && request.resource.data.title.size() > 0;             // New title cannot be empty
 
-      allow delete: if request.auth != null
-        && resource.data.ownerId == request.auth.uid;
+      // DELETE: Users can only delete their own todos
+      allow delete: if request.auth != null                    // User must be signed in
+        && resource.data.ownerId == request.auth.uid;          // Document must belong to current user
     }
   }
 }
