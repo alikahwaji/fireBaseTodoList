@@ -1,0 +1,45 @@
+
+body {
+  background: #fafafa;
+}
+
+nav .brand-logo {
+  margin-right: 16px;
+}
+
+.container {
+  margin-top: 24px;
+}
+
+form#add-todo-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+#title {
+  flex: 1;
+}
+
+#todo-list .collection-item {
+  display: flex;
+  align-items: center;
+}
+
+#todo-list .collection-item .material-icons.secondary-content {
+  cursor: pointer;
+  margin-left: 12px;
+}
+
+#loading {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 600px) {
+  nav .btn-small {
+    height: 28px;
+    line-height: 28px;
+  }
+}
+

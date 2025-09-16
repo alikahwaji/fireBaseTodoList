@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.0.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.0.1/firebase-auth.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.0.1/firebase-firestore.js"></script>
   <link rel="stylesheet" href="index.css">
   <title>Document</title>
@@ -15,13 +16,29 @@
   <nav>
     <div class="nav-wrapper">
       <a href="#" class="brand-logo right">ToDo</a>
+      <ul id="nav-mobile" class="left">
+        <li><span id="user-info" class="white-text" style="margin-left: 16px;"></span></li>
+        <li><a href="#!" id="sign-in" class="btn-small green">Sign In</a></li>
+        <li><a href="#!" id="sign-out" class="btn-small red" style="display:none;">Sign Out</a></li>
+      </ul>
     </div>
   </nav>
 
   <div class="container">
+    <div id="loading" class="center" style="display:none; margin-top: 20px;">
+      <div class="preloader-wrapper active">
+        <div class="spinner-layer spinner-blue-only">
+          <div class="circle-clipper left"><div class="circle"></div></div>
+          <div class="gap-patch"><div class="circle"></div></div>
+          <div class="circle-clipper right"><div class="circle"></div></div>
+        </div>
+      </div>
+      <p>Loading...</p>
+    </div>
+
     <form name="todo-list" id="add-todo-form" onsubmit="return validateForm()" method="post" required>
-      <input type="text" name="title" placeholder="Add Task">
-      <button class="waves-effect waves-light btn">Add</button>
+      <input type="text" name="title" id="title" placeholder="Add Task">
+      <button class="waves-effect waves-light btn" type="submit">Add</button>
     </form>
 
       <ul class="collection" id="todo-list">
@@ -40,7 +57,7 @@
   <!-- Modal Structure -->
   <div id="modal1" class="modal">
     <div class="modal-content">
-      <input type="text" name="newtitle" placeholder="Update Task">
+      <input type="text" name="newtitle" id="newtitle" placeholder="Update Task">
     </div>
     <div class="modal-footer">
       <a href="#!" id="update" class="modal-close waves-effect waves-green btn-flat">Update</a>

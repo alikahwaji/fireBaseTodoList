@@ -17,12 +17,18 @@
   // Initialize Firebase
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+const auth = firebase.auth();
+const provider = new firebase.auth.GoogleAuthProvider();
 
 const todoList = document.querySelector('#todo-list')
 const form = document.querySelector('#add-todo-form')
 const updateBtn = document.querySelector('#update')
-let newTitle = ""
+const userInfo = document.querySelector('#user-info')
+const signInBtn = document.querySelector('#sign-in')
+const signOutBtn = document.querySelector('#sign-out')
+const loadingEl = document.querySelector('#loading')
 let updateId = null
+let unsubscribe = null
 
 function renderList(doc) {
   let li = document.createElement('li');
@@ -48,47 +54,157 @@ function renderList(doc) {
 
   deleteBtn.addEventListener('click', e => {
     let id = e.target.parentElement.parentElement.getAttribute('data-id')
-    db.collection('todo').doc(id).delete()
+    if (confirm('Delete this task?')) {
+      db.collection('todo').doc(id).delete().then(() => {
+        M.toast({html: 'Task deleted'})
+      }).catch(err => {
+        console.error(err)
+        M.toast({html: 'Failed to delete task'})
+      })
+    }
 
   })
 
   editBtn.addEventListener('click', e => {
     updateId = e.target.parentElement.parentElement.parentElement.getAttribute('data-id')
+    const currentTitle = title.textContent
+    const editInput = document.getElementById('newtitle')
+    if (editInput) {
+      editInput.value = currentTitle
+      // Ensure label/placeholder alignment for Materialize if needed
+      setTimeout(() => M.updateTextFields && M.updateTextFields(), 0)
+    }
   })
 
   todoList.append(li)
 }
 updateBtn.addEventListener('click', e => {
-  newTitle = document.getElementsByName('newtitle')[0].value
+  const newTitle = document.getElementById('newtitle').value.trim()
+  if (!newTitle) {
+    M.toast({html: 'Title cannot be empty'})
+    return
+  }
+  if (!updateId) return
   db.collection('todo').doc(updateId).update({
     title : newTitle
+  }).then(() => {
+    M.toast({html: 'Task updated'})
+  }).catch(err => {
+    console.error(err)
+    M.toast({html: 'Failed to update task'})
   })
 })
+
+function validateForm() {
+  const v = (form.title.value || '').trim()
+  if (!v) {
+    M.toast({html: 'Please enter a task title'})
+    return false
+  }
+  return true
+}
 
 form.addEventListener('submit', e => {
   e.preventDefault()
-  db.collection('todo').add({
-    title:form.title.value
+  if (!auth.currentUser) {
+    M.toast({html: 'Please sign in to add tasks'})
+    return
+  }
+  if (!validateForm()) return
+  const data = {
+    title: form.title.value.trim(),
+    ownerId: auth.currentUser.uid,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+  }
+  db.collection('todo').add(data).then(() => {
+    form.title.value = ""
+    M.toast({html: 'Task added'})
+  }).catch(err => {
+    console.error(err)
+    M.toast({html: 'Failed to add task'})
   })
-  form.title.value = ""
 })
 
 
-db.collection('todo').orderBy('title').onSnapshot(snapshot => {
-  let changes = snapshot.docChanges()
-  // console.log(changes)
-  changes.forEach(change => {
-    if (change.type === 'added') {
-      renderList(change.doc)
-    } else if (change.type === 'removed') {
-      let li = todoList.querySelector(`[data-id=${change.doc.id}]`)
-      todoList.removeChild(li)
-    } else if (change.type === 'modified') {
-      let li = todoList.querySelector(`[data-id=${change.doc.id}]`)
-      li.getElementsByTagName('span')[0].textContent = newTitle
-      newTitle = ''
-    } else if (change.type.trim() === "") {
-      return
-    }
-  }) 
+function setLoading(show) {
+  if (!loadingEl) return
+  loadingEl.style.display = show ? 'block' : 'none'
+}
+
+function clearList() {
+  while (todoList.firstChild) todoList.removeChild(todoList.firstChild)
+}
+
+function subscribeToTodos(uid) {
+  setLoading(true)
+  if (unsubscribe) {
+    unsubscribe()
+    unsubscribe = null
+  }
+  unsubscribe = db.collection('todo')
+    .where('ownerId', '==', uid)
+    .orderBy('createdAt', 'desc')
+    .onSnapshot(snapshot => {
+      let changes = snapshot.docChanges()
+      changes.forEach(change => {
+        if (change.type === 'added') {
+          renderList(change.doc)
+        } else if (change.type === 'removed') {
+          let li = todoList.querySelector(`[data-id=${change.doc.id}]`)
+          if (li && li.parentElement) {
+            todoList.removeChild(li)
+          }
+        } else if (change.type === 'modified') {
+          let li = todoList.querySelector(`[data-id=${change.doc.id}]`)
+          if (li) {
+            li.getElementsByTagName('span')[0].textContent = change.doc.data().title
+          }
+        }
+      })
+      setLoading(false)
+    }, err => {
+      console.error(err)
+      M.toast({html: 'Failed to load tasks'})
+      setLoading(false)
+    })
+}
+
+signInBtn.addEventListener('click', async () => {
+  try {
+    await auth.signInWithPopup(provider)
+  } catch (err) {
+    console.error(err)
+    M.toast({html: 'Sign-in failed'})
+  }
+})
+
+signOutBtn.addEventListener('click', async () => {
+  try {
+    if (unsubscribe) { unsubscribe(); unsubscribe = null }
+    await auth.signOut()
+  } catch (err) {
+    console.error(err)
+    M.toast({html: 'Sign-out failed'})
+  }
+})
+
+auth.onAuthStateChanged(user => {
+  if (user) {
+    userInfo.textContent = `Signed in as ${user.displayName || user.email}`
+    signInBtn.style.display = 'none'
+    signOutBtn.style.display = 'inline-block'
+    form.querySelector('button[type="submit"]').disabled = false
+    form.title.disabled = false
+    clearList()
+    subscribeToTodos(user.uid)
+  } else {
+    userInfo.textContent = 'Not signed in'
+    signInBtn.style.display = 'inline-block'
+    signOutBtn.style.display = 'none'
+    clearList()
+    if (unsubscribe) { unsubscribe(); unsubscribe = null }
+    form.querySelector('button[type="submit"]').disabled = true
+    form.title.disabled = true
+    setLoading(false)
+  }
 })

@@ -1,9 +1,14 @@
 {
   "name": "fireBaseTodoList",
   "version": "1.0.0",
-  "description": "",
+  "description": "Firebase Todo List with Auth and Firestore",
   "main": "index.js",
   "scripts": {
+    "start": "http-server ./src -p 5500 -c-1",
+    "serve": "http-server ./src -p 5500 -c-1",
+    "deploy:rules": "firebase deploy --only firestore:rules",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy": "firebase deploy --only hosting,firestore:rules",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -16,5 +21,8 @@
   "bugs": {
     "url": "https://github.com/alikahwaji/fireBaseTodoList/issues"
   },
-  "homepage": "https://github.com/alikahwaji/fireBaseTodoList#readme"
+  "homepage": "https://github.com/alikahwaji/fireBaseTodoList#readme",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
 }
