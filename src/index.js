@@ -8,13 +8,13 @@
   // Firebase project configuration - these are public keys for web apps
   // Security is enforced via Firestore rules and authentication
   var firebaseConfig = {
-    apiKey: "AIzaSyCtAZFeYUH6wU85tTOUUmxX57vrZgfLbxc",
-    authDomain: "todolist-a56dd.firebaseapp.com",
-    databaseURL: "https://todolist-a56dd.firebaseio.com",
-    projectId: "todolist-a56dd",
-    storageBucket: "todolist-a56dd.appspot.com",
-    messagingSenderId: "285759290972",
-    appId: "1:285759290972:web:1805d17eefb47f47117099"
+    apiKey: "",
+    authDomain: "",
+    databaseURL: "",
+    projectId: "",
+    storageBucket: "",
+    messagingSenderId: "",
+    appId: ""
   };
   // Initialize Firebase services
   firebase.initializeApp(firebaseConfig);
