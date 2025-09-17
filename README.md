@@ -2,7 +2,7 @@
 
 A comprehensive Todo List web application demonstrating modern web development practices with Firebase services. This project serves as an educational resource for learning Firebase Authentication, Cloud Firestore, security rules, and real-time web applications.
 
-## 🎯 Learning Objectives
+##  Learning Objectives
 
 By studying and building this project, you will learn:
 
@@ -31,7 +31,7 @@ By studying and building this project, you will learn:
 - Asynchronous JavaScript (Promises/async-await)
 - Real-time data synchronization
 
-## 🏗️ Project Architecture
+##  Project Architecture
 
 ### **Frontend Structure**
 ```
@@ -55,7 +55,7 @@ src/
 └── README.md          # This comprehensive guide
 ```
 
-## 🔥 Firebase Services Deep Dive
+##  Firebase Services Deep Dive
 
 ### **1. Firebase Authentication**
 - **Purpose**: Secure user identification and session management
@@ -90,7 +90,7 @@ src/
   - **Update**: Restricts field modifications and validates changes
   - **Delete**: Confirms ownership before deletion
 
-## 🔒 Security Implementation
+##  Security Implementation
 
 ### **Multi-Layer Security Approach**
 
@@ -125,7 +125,7 @@ db.collection('todo')
   .orderBy('createdAt', 'desc')
 ```
 
-## 🚀 Features & Implementation
+##  Features & Implementation
 
 ### **Core Features**
 - ✅ **Google Authentication**: Secure sign-in/sign-out with OAuth
@@ -144,7 +144,7 @@ db.collection('todo')
 - Form validation with helpful error messages
 - Disabled UI states when not authenticated
 
-## 📋 Prerequisites & Setup
+##  Prerequisites & Setup
 
 ### **Development Environment**
 - **Node.js** (v14 or higher) and npm
@@ -177,7 +177,7 @@ db.collection('todo')
    - **Firestore**: Create database in production mode
    - **Hosting** (optional): Initialize for deployment
 
-## 🔧 Configuration Guide
+##  Configuration Guide
 
 ### **Firebase Console Setup**
 
@@ -216,7 +216,7 @@ npm run deploy:rules
 firebase deploy --only firestore:rules
 ```
 
-## 🌐 Deployment Options
+##  Deployment Options
 
 ### **Firebase Hosting** (Recommended)
 ```bash
@@ -236,7 +236,7 @@ The `src/` folder can be deployed to any static hosting service:
 - GitHub Pages
 - AWS S3 + CloudFront
 
-## 📱 Usage Guide
+##  Usage Guide
 
 ### **First-Time Users**
 1. **Access the Application**: Open the deployed URL or local server
@@ -329,7 +329,7 @@ match /todo/{docId} {
 }
 ```
 
-## 🚨 Common Issues & Solutions
+##  Common Issues & Solutions
 
 ### **Authentication Issues**
 - **Problem**: Sign-in popup blocked
@@ -347,7 +347,7 @@ match /todo/{docId} {
 - **Problem**: Firebase requests blocked on file:// protocol
 - **Solution**: Use `npm run start` instead of opening HTML directly
 
-## 🎓 Learning Extensions
+##  Learning Extensions
 
 ### **Beginner Enhancements**
 - Add task completion status (checkbox)
@@ -367,7 +367,7 @@ match /todo/{docId} {
 - Advanced security rules with custom functions
 - Performance monitoring and analytics
 
-## 📚 Additional Resources
+##  Additional Resources
 
 ### **Firebase Documentation**
 - [Firebase Authentication Guide](https://firebase.google.com/docs/auth)
@@ -384,7 +384,7 @@ match /todo/{docId} {
 - [OWASP Web Security](https://owasp.org/) - Security guidelines
 - [Firebase Security Checklist](https://firebase.google.com/docs/rules/security-checklist)
 
-## 🤝 Contributing
+##  Contributing
 
 This educational project welcomes contributions! Areas for improvement:
 - Additional security rule examples
@@ -393,7 +393,7 @@ This educational project welcomes contributions! Areas for improvement:
 - Code comments and explanations
 - Additional feature implementations
 
-## 📄 License
+##  License
 
 This project is licensed under the ISC License - see the LICENSE file for details.
 
