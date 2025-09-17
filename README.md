@@ -251,7 +251,7 @@ The `src/` folder can be deployed to any static hosting service:
 - **Edit Modal**: Popup for modifying existing tasks
 - **Loading Indicators**: Visual feedback during operations
 
-## 🛠️ Development Workflow
+##  Development Workflow
 
 ### **NPM Scripts**
 ```bash
@@ -278,7 +278,7 @@ npm run deploy:rules   # Deploy Firestore rules only
 - `package.json` - Dependencies and scripts
 - `package-lock.json` - Dependency lock file
 
-## 🔍 Code Deep Dive
+##  Code Deep Dive
 
 ### **Authentication Flow**
 ```javascript
@@ -399,4 +399,4 @@ This project is licensed under the ISC License - see the LICENSE file for detail
 
 ---
 
-**Happy Learning!** 🚀 This project demonstrates real-world web development patterns and Firebase integration. Use it as a foundation for building more complex applications or as a reference for Firebase best practices.
+**Happy Learning!**  This project demonstrates real-world web development patterns and Firebase integration. Use it as a foundation for building more complex applications or as a reference for Firebase best practices.
